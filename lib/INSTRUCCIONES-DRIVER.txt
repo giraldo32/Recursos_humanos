@@ -1,0 +1,88 @@
+================================================================================
+      INSTRUCCIONES PARA DESCARGAR EL DRIVER POSTGRESQL (JDBC)
+================================================================================
+
+IMPORTANTE: Para que la aplicación se conecte a PostgreSQL, necesitas el 
+driver JDBC de PostgreSQL en la carpeta "lib".
+
+================================================================================
+OPCIÓN 1: DESCARGAR DIRECTAMENTE (MÁS RÁPIDO)
+================================================================================
+
+1. Visita: https://jdbc.postgresql.org/download/
+
+2. Descarga la versión para tu JDK:
+   - Si tienes JDK 17: Descarga "PostgreSQL JDBC 42.7.4" o superior
+   
+3. El archivo se llama algo como: postgresql-42.7.4.jar
+
+4. Copia el archivo .jar a la carpeta:
+   funcionarios-app/lib/
+
+5. El archivo debe quedar en:
+   funcionarios-app/lib/postgresql-42.7.4.jar
+
+================================================================================
+OPCIÓN 2: USANDO MAVEN CENTRAL (ALTERNATIVA)
+================================================================================
+
+1. Visita: https://mvnrepository.com/artifact/org.postgresql/postgresql
+
+2. Selecciona la versión más reciente (ejemplo: 42.7.4)
+
+3. Haz clic en el enlace "jar" para descargar
+
+4. Copia el archivo a: funcionarios-app/lib/
+
+================================================================================
+VERIFICAR QUE ESTÁ CORRECTO
+================================================================================
+
+Después de copiar el archivo, tu carpeta "lib" debe verse así:
+
+funcionarios-app/
+├── lib/
+│   └── postgresql-42.7.4.jar    ← Este archivo debe estar aquí
+├── src/
+├── public/
+└── ...
+
+================================================================================
+SI NO TIENES INTERNET
+================================================================================
+
+Si estás en un entorno sin internet, solicita el archivo postgresql.jar
+a tu instructor o compañeros que ya lo tengan descargado.
+
+================================================================================
+DESPUÉS DE DESCARGAR
+================================================================================
+
+1. Asegúrate de que el archivo está en: funcionarios-app/lib/
+
+2. Ejecuta:
+   run-web.bat
+
+3. Si todo está correcto, verás:
+   ✓ Driver PostgreSQL cargado correctamente
+   ✓ Conexión a PostgreSQL establecida
+
+4. ¡Listo! Ya puedes usar la aplicación con PostgreSQL
+
+================================================================================
+PROBLEMAS COMUNES
+================================================================================
+
+❌ PROBLEMA: "ClassNotFoundException: org.postgresql.Driver"
+SOLUCIÓN: El archivo .jar no está en la carpeta lib/ o tiene nombre incorrecto
+
+❌ PROBLEMA: "Connection refused"
+SOLUCIÓN: PostgreSQL no está ejecutándose. Inicia el servicio de PostgreSQL
+
+❌ PROBLEMA: "Password authentication failed"
+SOLUCIÓN: Verifica usuario y contraseña en src/com/myorg/util/DBUtil.java
+
+❌ PROBLEMA: "Database does not exist"
+SOLUCIÓN: Crea la base de datos "bd_funcionarios" en PostgreSQL
+
+================================================================================

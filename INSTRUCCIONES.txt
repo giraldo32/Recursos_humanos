@@ -1,0 +1,126 @@
+================================================================================
+          SISTEMA DE GESTIÓN DE FUNCIONARIOS - INSTRUCCIONES
+================================================================================
+
+📋 REQUISITOS:
+- Java JDK 17 o superior instalado
+- Sistema operativo Windows
+
+================================================================================
+🚀 FORMAS DE EJECUTAR LA APLICACIÓN:
+================================================================================
+
+OPCIÓN 1: USAR ARCHIVO run.bat (MÁS FÁCIL)
+-------------------------------------------
+1. Hacer doble clic en el archivo "run.bat"
+2. El archivo compilará y ejecutará automáticamente la aplicación
+
+OPCIÓN 2: COMPILAR Y EJECUTAR POR SEPARADO
+-------------------------------------------
+1. Hacer doble clic en "compilar.bat" para compilar
+2. Hacer doble clic en "ejecutar.bat" para ejecutar
+
+OPCIÓN 3: DESDE LA TERMINAL (CMD)
+-----------------------------------
+1. Abrir CMD (Símbolo del sistema)
+
+2. Navegar al directorio del proyecto:
+   cd "c:\Users\Usuario\Documents\semestre # 5 iu digital 2025-2 tecnologia en desarrollo de software\2 # Desarrollo de Software Seguro (Yeiler Alberto Quintero) - PREICA2502B020016\Recursos_humanos\Recursos_humanos\funcionarios-app"
+
+3. Crear carpeta bin (solo la primera vez):
+   mkdir bin
+
+4. Compilar el proyecto:
+   javac -encoding UTF-8 -d bin src\com\myorg\funcionarios\Main.java src\com\myorg\funcionarios\models\Funcionario.java src\com\myorg\funcionarios\controllers\FuncionarioController.java src\com\myorg\funcionarios\services\FuncionarioService.java
+
+5. Ejecutar la aplicación:
+   java -cp bin com.myorg.funcionarios.Main
+
+================================================================================
+💻 MENÚ DE LA APLICACIÓN:
+================================================================================
+
+Al ejecutar verás:
+
+=== Sistema de Gestión de Funcionarios ===
+1. Listar Funcionarios
+2. Crear Funcionario
+3. Editar Funcionario
+4. Eliminar Funcionario
+0. Salir
+
+================================================================================
+📝 DATOS QUE SE SOLICITAN AL CREAR/EDITAR FUNCIONARIO:
+================================================================================
+
+1. Tipo de documento (ID): Número entero (ejemplo: 1)
+2. Número de documento: Texto (ejemplo: 123456789)
+3. Nombres: Texto (ejemplo: Juan Carlos)
+4. Apellidos: Texto (ejemplo: Pérez Gómez)
+5. Estado civil (ID): Número entero (ejemplo: 2)
+6. Sexo: M o F
+7. Dirección: Texto (ejemplo: Calle 123 #45-67)
+8. Teléfono: Texto (ejemplo: 3001234567)
+9. Email: Texto (ejemplo: juan.perez@example.com)
+10. Fecha de nacimiento: Formato YYYY-MM-DD (ejemplo: 1990-05-15)
+
+================================================================================
+⚠️ NOTAS IMPORTANTES:
+================================================================================
+
+- Los datos se almacenan en MEMORIA durante la ejecución
+- Al cerrar el programa, todos los datos se PIERDEN
+- Las fechas deben estar en formato ISO: YYYY-MM-DD
+- No usar caracteres especiales en los nombres de archivo
+
+================================================================================
+🔧 SOLUCIÓN DE PROBLEMAS:
+================================================================================
+
+PROBLEMA: "no se ha encontrado o cargado la clase principal"
+SOLUCIÓN:
+- Asegúrate de compilar primero usando compilar.bat
+- Usa los archivos .bat proporcionados
+- Verifica que la carpeta bin contenga los archivos .class
+
+PROBLEMA: Error de compilación
+SOLUCIÓN:
+- Verifica que Java JDK esté instalado: java -version
+- Verifica que javac esté disponible: javac -version
+- Reinstala Java JDK si es necesario
+
+================================================================================
+📁 ESTRUCTURA DEL PROYECTO:
+================================================================================
+
+funcionarios-app/
+├── src/                           (Código fuente)
+│   └── com/myorg/funcionarios/
+│       ├── Main.java              (Punto de entrada)
+│       ├── controllers/           (Controladores)
+│       ├── models/                (Modelos de datos)
+│       └── services/              (Lógica de negocio)
+├── bin/                           (Archivos compilados)
+├── compilar.bat                   (Script para compilar)
+├── ejecutar.bat                   (Script para ejecutar)
+├── run.bat                        (Script todo en uno)
+├── README.md                      (Documentación)
+└── INSTRUCCIONES.txt              (Este archivo)
+
+================================================================================
+✅ VERIFICAR QUE TODO FUNCIONA:
+================================================================================
+
+1. Ejecutar run.bat
+2. Seleccionar opción 2 (Crear Funcionario)
+3. Ingresar los datos de un funcionario de prueba
+4. Seleccionar opción 1 (Listar Funcionarios)
+5. Verificar que aparece el funcionario creado
+
+================================================================================
+📧 SOPORTE:
+================================================================================
+
+Para problemas o preguntas, consulta con tu instructor o compañeros de clase.
+
+================================================================================

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Funcionarios</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                    <h1>Sistema de Gestión de Funcionarios</h1>
+                </div>
+                <div class="header-actions">
+                    <span class="total-count">Total: <span id="totalFuncionarios">0</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Actions Bar -->
+            <div class="actions-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por nombre, documento o email...">
+                </div>
+                <button class="btn btn-primary" onclick="openCreateModal()">
+                    <i class="fas fa-plus"></i> Nuevo Funcionario
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-list"></i> Todos
+                </button>
+                <button class="filter-btn" data-filter="M">
+                    <i class="fas fa-mars"></i> Hombres
+                </button>
+                <button class="filter-btn" data-filter="F">
+                    <i class="fas fa-venus"></i> Mujeres
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statTotal">0</h3>
+                        <p>Total Funcionarios</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-mars"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statHombres">0</h3>
+                        <p>Hombres</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-venus"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statMujeres">0</h3>
+                        <p>Mujeres</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statPromedio">0</h3>
+                        <p>Edad Promedio</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2><i class="fas fa-table"></i> Lista de Funcionarios</h2>
+                    <div class="table-actions">
+                        <button class="btn-icon" onclick="refreshTable()" title="Actualizar">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="table" id="funcionariosTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Documento</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Sexo</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Edad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="funcionariosTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No hay funcionarios registrados</h3>
+                    <p>Comienza agregando un nuevo funcionario</p>
+                    <button class="btn btn-primary" onclick="openCreateModal()">
+                        <i class="fas fa-plus"></i> Crear Primer Funcionario
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Create/Edit -->
+    <div class="modal" id="funcionarioModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">
+                    <i class="fas fa-user-plus"></i> Nuevo Funcionario
+                </h2>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="funcionarioForm" onsubmit="saveFuncionario(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="funcionarioId">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tipoDocumento">
+                                <i class="fas fa-id-card"></i> Tipo de Documento
+                            </label>
+                            <select id="tipoDocumento" required>
+                                <option value="">Seleccione...</option>
+                                <option value="1">Cédula de ciudadanía</option>
+                                <option value="2">Cédula de extranjería</option>
+                                <option value="3">Tarjeta de identidad</option>
+                                <option value="4">Pasaporte</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numeroDocumento">
+                                <i class="fas fa-hashtag"></i> Número de Documento
+                            </label>
+                            <input type="text" id="numeroDocumento" required 
+                                   pattern="[0-9]+" 
+                                   placeholder="Ej: 123456789">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nombres">
+                                <i class="fas fa-user"></i> Nombres
+                            </label>
+                            <input type="text" id="nombres" required 
+                                   placeholder="Ej: Juan Carlos">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apellidos">
+                                <i class="fas fa-user"></i> Apellidos
+                            </label>
+                            <input type="text" id="apellidos" required 
+                                   placeholder="Ej: Pérez Gómez">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estadoCivil">
+                                <i class="fas fa-ring"></i> Estado Civil
+                            </label>
+                            <select id="estadoCivil" required>
+                                <option value="">Seleccione...</option>
+                                <option value="1">Soltero(a)</option>
+                                <option value="2">Casado(a)</option>
+                                <option value="3">Unión libre</option>
+                                <option value="4">Divorciado(a)</option>
+                                <option value="5">Viudo(a)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sexo">
+                                <i class="fas fa-venus-mars"></i> Sexo
+                            </label>
+                            <select id="sexo" required>
+                                <option value="">Seleccione...</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Femenino</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="direccion">
+                                <i class="fas fa-map-marker-alt"></i> Dirección
+                            </label>
+                            <input type="text" id="direccion" 
+                                   placeholder="Ej: Calle 123 #45-67">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">
+                                <i class="fas fa-phone"></i> Teléfono
+                            </label>
+                            <input type="tel" id="telefono" 
+                                   pattern="[0-9]{7,10}" 
+                                   placeholder="Ej: 3001234567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" id="email" 
+                                   placeholder="ejemplo@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fechaNacimiento">
+                                <i class="fas fa-calendar"></i> Fecha de Nacimiento
+                            </label>
+                            <input type="date" id="fechaNacimiento">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Delete Confirmation -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header modal-header-danger">
+                <h2>
+                    <i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación
+                </h2>
+            </div>
+            <div class="modal-body">
+                <p>¿Está seguro que desea eliminar este funcionario?</p>
+                <p class="text-muted" id="deleteConfirmText"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                    <i class="fas fa-trash"></i> Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon fas fa-check-circle"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

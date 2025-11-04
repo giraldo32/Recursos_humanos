@@ -1,0 +1,310 @@
+================================================================================
+          SISTEMA WEB DE GESTIÓN DE FUNCIONARIOS - GUÍA COMPLETA
+================================================================================
+
+📋 CONTENIDO:
+1. Requisitos
+2. Cómo ejecutar la aplicación
+3. Uso de la interfaz web
+4. Características y funcionalidades
+5. Solución de problemas
+
+================================================================================
+1. REQUISITOS
+================================================================================
+✅ Java JDK 17 o superior
+✅ Sistema operativo Windows
+✅ Navegador web moderno (Chrome, Firefox, Edge, etc.)
+
+================================================================================
+2. CÓMO EJECUTAR LA APLICACIÓN
+================================================================================
+
+OPCIÓN 1: USAR run-web.bat (MÁS FÁCIL) ⭐
+-----------------------------------------
+1. Hacer doble clic en el archivo "run-web.bat"
+2. El servidor se compilará y ejecutará automáticamente
+3. Abrir el navegador e ir a: http://localhost:8080
+4. ¡Listo! Ya puedes usar la aplicación
+
+OPCIÓN 2: DESDE LA TERMINAL (CMD)
+----------------------------------
+1. Abrir CMD en la carpeta del proyecto
+2. Ejecutar:
+   run-web.bat
+
+3. Abrir navegador en: http://localhost:8080
+
+OPCIÓN 3: COMPILAR Y EJECUTAR POR SEPARADO
+-------------------------------------------
+1. Compilar:
+   compilar-web.bat
+
+2. Ejecutar:
+   ejecutar-web.bat
+
+3. Abrir navegador en: http://localhost:8080
+
+PARA DETENER EL SERVIDOR:
+--------------------------
+Presionar Ctrl+C en la terminal donde está ejecutándose
+
+================================================================================
+3. USO DE LA INTERFAZ WEB
+================================================================================
+
+📊 PANEL PRINCIPAL
+------------------
+Al abrir http://localhost:8080 verás:
+
+✓ Estadísticas en tiempo real:
+  - Total de funcionarios
+  - Cantidad de hombres
+  - Cantidad de mujeres
+  - Edad promedio
+
+✓ Barra de búsqueda:
+  - Buscar por nombre, apellido, documento o email
+  - Búsqueda en tiempo real
+
+✓ Filtros rápidos:
+  - Ver todos
+  - Solo hombres
+  - Solo mujeres
+
+✓ Tabla de funcionarios:
+  - Lista completa con todos los datos
+  - Botones de acción (Editar/Eliminar)
+
+➕ CREAR NUEVO FUNCIONARIO
+--------------------------
+1. Click en botón "Nuevo Funcionario" (arriba a la derecha)
+2. Llenar el formulario:
+   - Tipo de documento (seleccionar)
+   - Número de documento
+   - Nombres
+   - Apellidos
+   - Estado civil (seleccionar)
+   - Sexo (M/F)
+   - Dirección (opcional)
+   - Teléfono (opcional)
+   - Email (opcional)
+   - Fecha de nacimiento (formato: YYYY-MM-DD)
+3. Click en "Guardar"
+4. ¡Listo! El funcionario aparecerá en la tabla
+
+✏️ EDITAR FUNCIONARIO
+---------------------
+1. Click en el ícono de lápiz (✏️) en la fila del funcionario
+2. Modificar los datos necesarios en el formulario
+3. Click en "Guardar"
+4. Los cambios se reflejarán inmediatamente
+
+🗑️ ELIMINAR FUNCIONARIO
+-----------------------
+1. Click en el ícono de basura (🗑️) en la fila del funcionario
+2. Confirmar la eliminación en el diálogo
+3. Click en "Eliminar"
+4. El funcionario será eliminado de la lista
+
+🔍 BUSCAR FUNCIONARIOS
+----------------------
+1. Escribir en la barra de búsqueda
+2. Los resultados se filtran automáticamente
+3. Busca en: nombres, apellidos, documento y email
+
+🔘 FILTRAR POR SEXO
+-------------------
+1. Click en los botones:
+   - "Todos" - Muestra todos los funcionarios
+   - "Hombres" - Solo funcionarios masculinos
+   - "Mujeres" - Solo funcionarias femeninas
+2. El filtro se aplica instantáneamente
+
+🔄 ACTUALIZAR TABLA
+-------------------
+1. Click en el ícono de actualizar (🔄) junto al título de la tabla
+2. La tabla se recargará con los datos más recientes
+
+================================================================================
+4. CARACTERÍSTICAS Y FUNCIONALIDADES
+================================================================================
+
+🎨 DISEÑO MODERNO Y PROFESIONAL
+- Interfaz limpia y elegante
+- Gradientes de color atractivos
+- Animaciones suaves
+- Responsivo (funciona en diferentes tamaños de pantalla)
+
+⚡ OPERACIONES EN TIEMPO REAL
+- Búsqueda instantánea
+- Filtros dinámicos
+- Actualizaciones sin recargar la página
+- Estadísticas en vivo
+
+✅ VALIDACIONES DE FORMULARIO
+- Campos requeridos marcados
+- Validación de formato de email
+- Validación de números de teléfono
+- Validación de números de documento
+
+📱 RESPONSIVO
+- Funciona en computadoras
+- Funciona en tablets
+- Funciona en teléfonos móviles
+
+🔔 NOTIFICACIONES
+- Notificaciones de éxito (verde)
+- Notificaciones de error (rojo)
+- Notificaciones informativas (azul)
+- Desaparecen automáticamente después de 3 segundos
+
+🎯 MODALES ELEGANTES
+- Ventanas emergentes suaves
+- Formularios organizados
+- Confirmaciones de eliminación
+- Cierre con clic fuera o botón X
+
+📊 ESTADÍSTICAS VISUALES
+- Tarjetas coloridas con iconos
+- Actualización automática
+- Información clara y concisa
+
+================================================================================
+5. SOLUCIÓN DE PROBLEMAS
+================================================================================
+
+❌ PROBLEMA: "El navegador no carga la página"
+SOLUCIÓN:
+1. Verificar que el servidor esté ejecutándose
+2. Verificar la URL: http://localhost:8080
+3. Intentar con otro navegador
+4. Revisar que no hay otro programa usando el puerto 8080
+
+❌ PROBLEMA: "Error al compilar"
+SOLUCIÓN:
+1. Verificar que Java JDK esté instalado: java -version
+2. Cerrar todos los terminales y reintentar
+3. Eliminar la carpeta "bin" y recompilar
+
+❌ PROBLEMA: "No aparecen los estilos (solo texto plano)"
+SOLUCIÓN:
+1. Verificar que la carpeta "public" existe
+2. Verificar que "public/css/styles.css" existe
+3. Refrescar la página con Ctrl+F5
+
+❌ PROBLEMA: "Los datos no se guardan"
+SOLUCIÓN:
+1. Los datos se almacenan en memoria
+2. Al cerrar el servidor, los datos se pierden
+3. Esto es normal en esta versión
+
+❌ PROBLEMA: "Puerto 8080 ya está en uso"
+SOLUCIÓN:
+1. Cerrar cualquier otro servidor en el puerto 8080
+2. O modificar el puerto en WebServer.java
+
+================================================================================
+6. DATOS DE EJEMPLO
+================================================================================
+
+Para probar la aplicación, puedes crear un funcionario con estos datos:
+
+Tipo de documento: Cédula de ciudadanía (1)
+Número de documento: 123456789
+Nombres: Juan Carlos
+Apellidos: Pérez Gómez
+Estado civil: Casado(a) (2)
+Sexo: M
+Dirección: Calle 123 #45-67
+Teléfono: 3001234567
+Email: juan.perez@example.com
+Fecha de nacimiento: 1990-05-15
+
+================================================================================
+7. ATAJOS DE TECLADO
+================================================================================
+
+Enter - Guardar formulario (cuando está abierto)
+Esc - Cerrar modal (cuando está abierto)
+Ctrl+F5 - Refrescar página completamente
+
+================================================================================
+8. ARQUITECTURA DE LA APLICACIÓN
+================================================================================
+
+📁 ESTRUCTURA DE ARCHIVOS:
+
+funcionarios-app/
+├── public/                      # Archivos del front-end
+│   ├── index.html              # Página principal
+│   ├── css/
+│   │   └── styles.css          # Estilos CSS
+│   └── js/
+│       └── app.js              # Lógica JavaScript
+├── src/                        # Código Java
+│   └── com/myorg/funcionarios/
+│       ├── server/
+│       │   └── WebServer.java  # Servidor HTTP + API REST
+│       ├── models/
+│       │   └── Funcionario.java
+│       ├── services/
+│       │   └── FuncionarioService.java
+│       └── Main.java
+├── bin/                        # Archivos compilados
+├── run-web.bat                 # Ejecutar todo
+├── compilar-web.bat            # Solo compilar
+└── ejecutar-web.bat            # Solo ejecutar
+
+🔄 FLUJO DE DATOS:
+
+1. Navegador → HTTP Request → WebServer (Java)
+2. WebServer → FuncionarioService → Operación CRUD
+3. FuncionarioService → Response JSON → WebServer
+4. WebServer → HTTP Response → Navegador
+5. JavaScript actualiza la interfaz
+
+================================================================================
+9. TECNOLOGÍAS UTILIZADAS
+================================================================================
+
+FRONT-END:
+- HTML5
+- CSS3 (con variables CSS y Flexbox/Grid)
+- JavaScript ES6+
+- Font Awesome (iconos)
+
+BACK-END:
+- Java 17
+- HttpServer (com.sun.net.httpserver)
+- API REST personalizada
+- Almacenamiento en memoria
+
+================================================================================
+10. PRÓXIMAS MEJORAS SUGERIDAS
+================================================================================
+
+Para futuras versiones, considera agregar:
+
+✨ Base de datos persistente (PostgreSQL, MySQL)
+✨ Autenticación de usuarios
+✨ Exportar datos a PDF o Excel
+✨ Gestión de grupo familiar
+✨ Gestión de formación académica
+✨ Reportes y gráficos estadísticos
+✨ Sistema de permisos y roles
+✨ Historial de cambios
+✨ Respaldo y restauración de datos
+
+================================================================================
+📧 SOPORTE
+================================================================================
+
+Para problemas o preguntas adicionales:
+- Revisa esta guía completa
+- Consulta el README.md
+- Contacta con tu instructor
+
+================================================================================
+                        ¡DISFRUTA LA APLICACIÓN! 🎉
+================================================================================

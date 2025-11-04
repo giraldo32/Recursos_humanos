@@ -1,0 +1,237 @@
+================================================================================
+          GUÍA PARA SUBIR EL PROYECTO A GITHUB
+================================================================================
+
+📦 REPOSITORIO: Recursos_humanos
+👤 USUARIO: giraldo32
+🌐 URL: https://github.com/giraldo32/Recursos_humanos
+
+================================================================================
+PASO 1: CREAR EL REPOSITORIO EN GITHUB
+================================================================================
+
+1. Ve a: https://github.com/new
+
+2. Configura el repositorio:
+   ✅ Nombre del repositorio: Recursos_humanos
+   ✅ Descripción: Sistema web para gestión de funcionarios con Java y PostgreSQL
+   ✅ Visibilidad: Público (o Privado si prefieres)
+   ❌ NO inicialices con README (ya tenemos uno)
+   ❌ NO agregues .gitignore (ya tenemos uno)
+   ❌ NO agregues licencia por ahora
+
+3. Haz clic en "Create repository"
+
+4. COPIA la URL que aparece (algo como):
+   https://github.com/giraldo32/Recursos_humanos.git
+
+================================================================================
+PASO 2: PREPARAR EL PROYECTO LOCALMENTE
+================================================================================
+
+Abre una terminal en el directorio del proyecto y ejecuta estos comandos:
+
+1. Navegar al directorio del proyecto:
+------------------------------------------
+cd "c:\Users\Usuario\Documents\semestre # 5 iu digital 2025-2 tecnologia en desarrollo de software\2 # Desarrollo de Software Seguro (Yeiler Alberto Quintero) - PREICA2502B020016\Recursos_humanos\Recursos_humanos\funcionarios-app"
+
+2. Inicializar Git (si no está inicializado):
+----------------------------------------------
+git init
+
+3. Reemplazar el README antiguo con el nuevo:
+----------------------------------------------
+del README.md
+ren README_NUEVO.md README.md
+
+4. Agregar todos los archivos:
+-------------------------------
+git add .
+
+5. Hacer el primer commit:
+---------------------------
+git commit -m "🎉 Primer commit: Sistema de gestión de funcionarios con PostgreSQL"
+
+================================================================================
+PASO 3: CONECTAR CON GITHUB Y SUBIR
+================================================================================
+
+1. Agregar el repositorio remoto:
+----------------------------------
+git remote add origin https://github.com/giraldo32/Recursos_humanos.git
+
+2. Verificar que se agregó correctamente:
+------------------------------------------
+git remote -v
+
+3. Subir el proyecto a GitHub:
+-------------------------------
+git branch -M main
+git push -u origin main
+
+4. Ingresa tus credenciales de GitHub cuando te las pida:
+---------------------------------------------------------
+Usuario: giraldo32
+Contraseña: (tu token de acceso personal)
+
+================================================================================
+PASO 4: VERIFICAR EN GITHUB
+================================================================================
+
+1. Ve a: https://github.com/giraldo32/Recursos_humanos
+
+2. Deberías ver:
+   ✅ Todos los archivos del proyecto
+   ✅ El README.md con toda la documentación
+   ✅ Las carpetas: src/, public/, lib/
+   ✅ Los archivos .bat
+
+================================================================================
+NOTAS IMPORTANTES
+================================================================================
+
+⚠️ TOKEN DE ACCESO PERSONAL
+---------------------------
+Si GitHub te pide contraseña, necesitas crear un Token de Acceso Personal:
+
+1. Ve a: https://github.com/settings/tokens
+2. Clic en "Generate new token (classic)"
+3. Nombre: "Recursos_humanos"
+4. Selecciona: "repo" (acceso completo)
+5. Clic en "Generate token"
+6. COPIA el token (aparece solo una vez)
+7. Usa el token como contraseña cuando hagas push
+
+⚠️ ARCHIVOS EXCLUIDOS
+----------------------
+El .gitignore excluye automáticamente:
+- Carpeta bin/ (clases compiladas)
+- Carpeta target/
+- Archivos .class
+- Archivos .log
+
+⚠️ MANTENER lib/postgresql-42.7.4.jar
+--------------------------------------
+IMPORTANTE: Necesitamos subir el driver PostgreSQL para que otros
+usuarios puedan descargar el proyecto y usarlo inmediatamente.
+
+Para incluirlo, edita .gitignore y comenta esta línea:
+# *.jar
+
+O mejor aún, agrega una excepción:
+!lib/postgresql-42.7.4.jar
+
+================================================================================
+COMANDOS GIT ÚTILES
+================================================================================
+
+# Ver estado de los archivos
+git status
+
+# Ver historial de commits
+git log --oneline
+
+# Agregar archivos específicos
+git add archivo.java
+
+# Agregar todos los cambios
+git add .
+
+# Hacer commit con mensaje
+git commit -m "Descripción del cambio"
+
+# Subir cambios
+git push
+
+# Descargar cambios
+git pull
+
+# Ver diferencias
+git diff
+
+# Crear una rama
+git checkout -b nombre-rama
+
+# Cambiar de rama
+git checkout main
+
+# Ver ramas
+git branch
+
+================================================================================
+PRÓXIMOS COMMITS SUGERIDOS
+================================================================================
+
+Después del primer commit, puedes hacer commits organizados:
+
+📝 Commit 2: Documentación
+---------------------------
+git add POSTGRESQL-SETUP.txt GUIA-WEB.txt
+git commit -m "📝 Agregada documentación de setup PostgreSQL y guía web"
+git push
+
+🔧 Commit 3: Scripts de automatización
+---------------------------------------
+git add *.bat
+git commit -m "🔧 Agregados scripts batch para compilación y ejecución"
+git push
+
+✨ Commit 4: Mejoras al frontend
+---------------------------------
+(Después de hacer cambios en public/)
+git add public/
+git commit -m "✨ Mejoras en la interfaz web"
+git push
+
+🐛 Commit 5: Corrección de bugs
+--------------------------------
+git add src/
+git commit -m "🐛 Corrección de errores en la validación de datos"
+git push
+
+================================================================================
+COLABORAR CON OTROS
+================================================================================
+
+Si otros desarrolladores quieren contribuir:
+
+1. Deben hacer Fork del repositorio en GitHub
+2. Clonar su fork:
+   git clone https://github.com/su-usuario/Recursos_humanos.git
+
+3. Crear una rama para su cambio:
+   git checkout -b feature/nueva-funcionalidad
+
+4. Hacer sus cambios y commit:
+   git add .
+   git commit -m "Descripción del cambio"
+
+5. Subir su rama:
+   git push origin feature/nueva-funcionalidad
+
+6. Crear un Pull Request en GitHub
+
+================================================================================
+BADGES PARA EL README (OPCIONAL)
+================================================================================
+
+Puedes agregar estos badges al inicio del README.md:
+
+[![Java](https://img.shields.io/badge/Java-17-red.svg)](https://www.oracle.com/java/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-12+-blue.svg)](https://www.postgresql.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+================================================================================
+¡LISTO! TU PROYECTO ESTÁ EN GITHUB
+================================================================================
+
+URL final: https://github.com/giraldo32/Recursos_humanos
+
+Ahora puedes:
+✅ Compartir el enlace con tus compañeros
+✅ Clonar el proyecto desde cualquier computadora
+✅ Mantener un historial de cambios
+✅ Colaborar con otros desarrolladores
+✅ Mostrar tu trabajo en tu portafolio
+
+================================================================================

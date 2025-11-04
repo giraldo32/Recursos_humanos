@@ -1,0 +1,295 @@
+================================================================================
+          SISTEMA WEB CON POSTGRESQL - INSTRUCCIONES COMPLETAS
+================================================================================
+
+¡FELICIDADES! Tu aplicación ya está conectada con PostgreSQL. 🎉
+
+================================================================================
+PASO 1: DESCARGAR EL DRIVER POSTGRESQL
+================================================================================
+
+OPCIÓN A: Usar el script automático (Recomendado)
+--------------------------------------------------
+1. Hacer doble clic en: descargar-driver.bat
+2. Esperar que descargue el archivo postgresql-42.7.4.jar
+3. Verificar que aparece en la carpeta lib/
+
+OPCIÓN B: Descarga manual
+--------------------------
+1. Si el script automático falla, visita:
+   https://jdbc.postgresql.org/download/
+
+2. Descarga: postgresql-42.7.4.jar (o versión superior)
+
+3. Copia el archivo a:
+   funcionarios-app/lib/postgresql-42.7.4.jar
+
+================================================================================
+PASO 2: CONFIGURAR LA BASE DE DATOS
+================================================================================
+
+1. Asegúrate de que PostgreSQL esté ejecutándose
+2. Abre pgAdmin o tu cliente PostgreSQL favorito
+3. Ejecuta estos comandos SQL:
+
+-- Crear la base de datos (si no existe)
+CREATE DATABASE bd_funcionarios;
+
+-- Conectarse a la base de datos
+\c bd_funcionarios
+
+-- Crear las tablas de catálogos
+CREATE TABLE tipo_documento (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE estado_civil (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Crear tabla principal de funcionarios
+CREATE TABLE funcionarios (
+  id SERIAL PRIMARY KEY,
+  tipo_documento_id INT NOT NULL REFERENCES tipo_documento(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  numero_documento VARCHAR(50) NOT NULL,
+  nombres VARCHAR(100) NOT NULL,
+  apellidos VARCHAR(100) NOT NULL,
+  estado_civil_id INT NOT NULL REFERENCES estado_civil(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  sexo CHAR(1) NOT NULL,
+  direccion VARCHAR(200),
+  telefono VARCHAR(50),
+  email VARCHAR(100),
+  fecha_nacimiento DATE,
+  CONSTRAINT uq_func_doc UNIQUE (tipo_documento_id, numero_documento)
+);
+
+-- Insertar datos de catálogo
+INSERT INTO tipo_documento (nombre)
+VALUES ('Cédula de ciudadanía'), ('Cédula de extranjería'), 
+       ('Tarjeta de identidad'), ('Pasaporte');
+
+INSERT INTO estado_civil (nombre)
+VALUES ('Soltero(a)'), ('Casado(a)'), ('Unión libre'), 
+       ('Divorciado(a)'), ('Viudo(a)');
+
+-- Insertar funcionario de ejemplo
+INSERT INTO funcionarios (tipo_documento_id, numero_documento, nombres, apellidos, 
+                          estado_civil_id, sexo, direccion, telefono, email, fecha_nacimiento)
+VALUES (1, '123456789', 'Juan Carlos', 'Pérez Gómez', 2, 'M', 
+        'Calle 123 #45-67', '3001234567', 'juan.perez@example.com', '1985-06-15');
+
+================================================================================
+PASO 3: VERIFICAR LA CONFIGURACIÓN DE CONEXIÓN
+================================================================================
+
+1. Abre: src/com/myorg/util/DBUtil.java
+
+2. Verifica que los datos de conexión sean correctos:
+
+   URL: jdbc:postgresql://localhost:5432/bd_funcionarios
+   Usuario: postgres
+   Contraseña: admin
+
+3. Si tus credenciales son diferentes, modifica:
+   - USER = "tu_usuario"
+   - PASSWORD = "tu_contraseña"
+
+================================================================================
+PASO 4: EJECUTAR LA APLICACIÓN
+================================================================================
+
+1. Hacer doble clic en: run-web.bat
+
+2. Verás mensajes de confirmación:
+   ✓ Driver PostgreSQL cargado correctamente
+   ✓ Conexión a PostgreSQL establecida
+   ✓ N funcionarios cargados desde PostgreSQL
+   🌐 URL: http://localhost:8080
+
+3. Abrir el navegador en: http://localhost:8080
+
+4. ¡Listo! Ahora todos los datos se guardan en PostgreSQL
+
+================================================================================
+CÓMO FUNCIONA AHORA
+================================================================================
+
+ANTES (Sin PostgreSQL):
+------------------------
+- Los datos se guardaban en memoria (RAM)
+- Al cerrar la aplicación, se perdían todos los datos
+- No había persistencia
+
+AHORA (Con PostgreSQL):
+-----------------------
+✅ Los datos se guardan en la base de datos PostgreSQL
+✅ Los datos persisten aunque cierres la aplicación
+✅ Puedes ver los datos desde pgAdmin o cualquier cliente PostgreSQL
+✅ Los funcionarios creados en el navegador aparecen en la tabla "funcionarios"
+
+================================================================================
+FLUJO DE DATOS
+================================================================================
+
+1. Usuario crea funcionario en el navegador → Frontend (JavaScript)
+2. JavaScript envía petición HTTP → Servidor Java (WebServer)
+3. Servidor procesa → FuncionarioService
+4. Servicio llama → FuncionarioRepository
+5. Repositorio ejecuta INSERT SQL → PostgreSQL
+6. PostgreSQL guarda el dato → Tabla "funcionarios"
+7. PostgreSQL devuelve confirmación → Repository → Service → Server
+8. Servidor responde → JavaScript actualiza la tabla
+
+================================================================================
+VERIFICAR QUE FUNCIONA
+================================================================================
+
+PRUEBA 1: Crear Funcionario
+----------------------------
+1. En el navegador, crear un nuevo funcionario
+2. Abrir pgAdmin
+3. Ejecutar: SELECT * FROM funcionarios;
+4. ✓ Debe aparecer el funcionario que creaste
+
+PRUEBA 2: Editar Funcionario
+-----------------------------
+1. Editar un funcionario desde el navegador
+2. Refrescar la consulta en pgAdmin
+3. ✓ Los cambios deben estar reflejados en la base de datos
+
+PRUEBA 3: Eliminar Funcionario
+-------------------------------
+1. Eliminar un funcionario desde el navegador
+2. Refrescar la consulta en pgAdmin
+3. ✓ El funcionario ya no debe aparecer
+
+PRUEBA 4: Persistencia
+----------------------
+1. Crear varios funcionarios
+2. Cerrar el navegador y el servidor (Ctrl+C)
+3. Volver a ejecutar run-web.bat
+4. Abrir http://localhost:8080
+5. ✓ Todos los funcionarios siguen ahí
+
+================================================================================
+ESTRUCTURA ACTUALIZADA DEL PROYECTO
+================================================================================
+
+funcionarios-app/
+├── lib/
+│   └── postgresql-42.7.4.jar     ← Driver PostgreSQL
+├── src/
+│   ├── com/myorg/util/
+│   │   └── DBUtil.java            ← Conexión PostgreSQL
+│   └── com/myorg/funcionarios/
+│       ├── repositories/
+│       │   └── FuncionarioRepository.java  ← SQL CRUD
+│       ├── services/
+│       │   └── FuncionarioService.java     ← Lógica de negocio
+│       ├── server/
+│       │   └── WebServer.java              ← API REST
+│       └── models/
+│           └── Funcionario.java            ← Modelo
+├── public/
+│   ├── index.html                 ← Frontend
+│   ├── css/styles.css             ← Estilos
+│   └── js/app.js                  ← JavaScript
+├── run-web.bat                    ← Ejecutar todo
+├── descargar-driver.bat           ← Descargar PostgreSQL driver
+└── README.md
+
+================================================================================
+SOLUCIÓN DE PROBLEMAS
+================================================================================
+
+❌ PROBLEMA: "ClassNotFoundException: org.postgresql.Driver"
+SOLUCIÓN:
+- El driver no está en la carpeta lib/
+- Ejecutar: descargar-driver.bat
+- O descargar manualmente desde: https://jdbc.postgresql.org/
+
+❌ PROBLEMA: "Connection refused"
+SOLUCIÓN:
+- PostgreSQL no está ejecutándose
+- Windows: Buscar "Servicios" → Iniciar "postgresql-x64-XX"
+- O iniciar desde pgAdmin
+
+❌ PROBLEMA: "Password authentication failed"
+SOLUCIÓN:
+- Usuario o contraseña incorrecta
+- Verificar en src/com/myorg/util/DBUtil.java
+- Cambiar USER y PASSWORD por tus credenciales
+
+❌ PROBLEMA: "Database bd_funcionarios does not exist"
+SOLUCIÓN:
+- La base de datos no fue creada
+- Abrir pgAdmin y crear la base de datos
+- Ejecutar el script SQL del PASO 2
+
+❌ PROBLEMA: "relation funcionarios does not exist"
+SOLUCIÓN:
+- Las tablas no fueron creadas
+- Ejecutar todo el script SQL del PASO 2
+
+❌ PROBLEMA: Los datos no aparecen en el navegador
+SOLUCIÓN:
+- Refrescar la página (F5)
+- Verificar en consola del navegador (F12) si hay errores
+- Verificar en la terminal si hay errores de conexión
+
+❌ PROBLEMA: Error al compilar
+SOLUCIÓN:
+- Verificar que postgresql.jar está en lib/
+- Borrar la carpeta bin/ y recompilar
+
+================================================================================
+COMANDOS ÚTILES DE POSTGRESQL
+================================================================================
+
+-- Ver todos los funcionarios
+SELECT * FROM funcionarios;
+
+-- Contar funcionarios
+SELECT COUNT(*) FROM funcionarios;
+
+-- Ver funcionarios con sus tipos de documento
+SELECT f.*, td.nombre as tipo_documento 
+FROM funcionarios f
+JOIN tipo_documento td ON f.tipo_documento_id = td.id;
+
+-- Buscar por nombre
+SELECT * FROM funcionarios 
+WHERE nombres ILIKE '%juan%';
+
+-- Vaciar la tabla (CUIDADO!)
+DELETE FROM funcionarios;
+
+-- Eliminar base de datos (CUIDADO!)
+DROP DATABASE bd_funcionarios;
+
+================================================================================
+PRÓXIMOS PASOS SUGERIDOS
+================================================================================
+
+✨ Agregar gestión de grupo familiar
+✨ Agregar gestión de formación académica
+✨ Implementar búsqueda avanzada
+✨ Agregar exportación a PDF
+✨ Agregar gráficos estadísticos
+✨ Implementar autenticación de usuarios
+✨ Agregar respaldos automáticos
+
+================================================================================
+📧 SOPORTE
+================================================================================
+
+Si tienes problemas:
+1. Lee esta guía completa
+2. Revisa la consola de errores (terminal y navegador)
+3. Consulta con tu instructor
+
+================================================================================
+                    ¡DISFRUTA TU APLICACIÓN CON POSTGRESQL! 🎉
+================================================================================
